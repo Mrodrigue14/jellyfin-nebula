@@ -1260,3 +1260,43 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   body::before { position: absolute !important; }
   .nbHero-bg { transform: none !important; transition: none !important; }
 }
+
+/* ====================== Correctifs de contraste et d'espacement ====================== */
+/* 1) Bouton lecture des tarjetas: le fond sombre de .cardOverlayButton (regle plus haut) ecrasait
+      le degrade d'accent, d'ou une icone noire sur fond noir. On reserve le fond sombre aux autres boutons. */
+.cardOverlayButton:not(.cardOverlayFab-primary) { background: rgba(24,24,30,.82) !important; color: #fff !important; }
+.cardOverlayFab-primary, .cardOverlayFab-primary:hover, .cardOverlayFab-primary:focus-visible {
+  background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; border: 0 !important;
+}
+.cardOverlayFab-primary .material-icons, .cardOverlayFab-primary .cardOverlayButtonIcon { color: inherit !important; }
+
+/* 2) Boutons d'action en bas a droite des tarjetas: ronds complets, espaces, avec une marge au bord */
+.cardOverlayButton-br {
+  display: flex !important; align-items: center; justify-content: flex-end; flex-wrap: nowrap;
+  gap: .45em; right: .6em !important; bottom: .6em !important; left: auto !important; margin: 0 !important; padding: 0 !important;
+}
+.cardOverlayButton-br .cardOverlayButton {
+  flex: 0 0 auto; width: 2.5em !important; height: 2.5em !important; min-width: 2.5em; margin: 0 !important; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50% !important; box-sizing: border-box;
+}
+.cardOverlayButton-br .cardOverlayButton .material-icons { font-size: 1.35em; line-height: 1; }
+/* Tuiles de bibliotheque (Series, Films...): le bouton ⋮ seul ne doit plus toucher le coin */
+.cardOverlayContainer { overflow: visible !important; }
+.cardOverlayContainer::before { content: none; }
+@media (max-width: 600px) {
+  .cardOverlayButton-br { right: .45em !important; bottom: .45em !important; gap: .35em; }
+  .cardOverlayButton-br .cardOverlayButton { width: 2.3em !important; height: 2.3em !important; min-width: 2.3em; }
+}
+
+/* 3) Plugin Media Bar: lecture et cercles a la meme hauteur, icone favori lisible (blanc sur blanc avant) */
+.button-container { display: flex !important; align-items: center !important; gap: .6em; }
+.button-container .detailButton.play-button {
+  height: 50px !important; min-height: 50px; box-sizing: border-box; padding: 0 22px !important;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: .4em; line-height: 1;
+}
+.button-container .detailButton.detail-button, .button-container .favorite-button {
+  flex: 0 0 50px; box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center;
+  border-radius: 50% !important; color: #111114 !important;
+}
+.button-container .favorite-button :is(.material-icons, i, svg, span) { color: inherit !important; fill: currentColor; }
+.button-container .favorite-button:focus-visible, .button-container .detailButton:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(0,0,0,.6) !important; }
