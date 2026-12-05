@@ -1288,15 +1288,32 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   .cardOverlayButton-br .cardOverlayButton { width: 2.3em !important; height: 2.3em !important; min-width: 2.3em; }
 }
 
-/* 3) Plugin Media Bar: lecture et cercles a la meme hauteur, icone favori lisible (blanc sur blanc avant) */
-.button-container { display: flex !important; align-items: center !important; gap: .6em; }
+/* 3) Plugin Media Bar: Play en pilule blanche, deux cercles de verre sombre (icones blanches), meme hauteur */
+.button-container { display: flex !important; align-items: center !important; gap: .7em; }
 .button-container .detailButton.play-button {
-  height: 50px !important; min-height: 50px; box-sizing: border-box; padding: 0 22px !important;
-  display: inline-flex !important; align-items: center; justify-content: center; gap: .4em; line-height: 1;
+  height: 52px !important; min-height: 52px; box-sizing: border-box; padding: 0 26px 0 20px !important;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: .45em; line-height: 1;
+  border-radius: 999px !important; font-weight: 700 !important; letter-spacing: .01em;
+  background: linear-gradient(180deg, #fff, #e5e7eb) !important; color: #111114 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 #fff !important;
+  transition: transform .2s var(--nb-ease), box-shadow .2s ease !important;
 }
 .button-container .detailButton.detail-button, .button-container .favorite-button {
-  flex: 0 0 50px; box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center;
-  border-radius: 50% !important; color: #111114 !important;
+  flex: 0 0 52px; width: 52px !important; height: 52px !important; box-sizing: border-box;
+  display: inline-flex !important; align-items: center; justify-content: center; border-radius: 50% !important;
+  background: rgba(20,20,26,.62) !important; color: #fff !important;
+  border: 1.5px solid rgba(255,255,255,.45) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18) !important;
+  transition: transform .2s var(--nb-ease), background .2s ease, border-color .2s ease !important;
 }
-.button-container .favorite-button :is(.material-icons, i, svg, span) { color: inherit !important; fill: currentColor; }
-.button-container .favorite-button:focus-visible, .button-container .detailButton:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(0,0,0,.6) !important; }
+.button-container .detailButton :is(.material-icons, i, svg, span) { color: inherit !important; fill: currentColor; }
+.button-container .detailButton:hover { transform: translateY(-2px) !important; opacity: 1 !important; }
+.button-container .detailButton.play-button:hover { box-shadow: 0 12px 30px rgba(0,0,0,.55), inset 0 1px 0 #fff !important; }
+.button-container .detailButton.detail-button:hover, .button-container .favorite-button:hover { background: rgba(255,255,255,.95) !important; color: #111114 !important; border-color: #fff !important; }
+.button-container .detailButton:active { transform: scale(.96) !important; }
+.button-container .detailButton:focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .button-container { gap: .55em; }
+  .button-container .detailButton.play-button { height: 46px !important; min-height: 46px; padding: 0 20px 0 16px !important; }
+  .button-container .detailButton.detail-button, .button-container .favorite-button { flex-basis: 46px; width: 46px !important; height: 46px !important; }
+}
