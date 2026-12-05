@@ -1317,3 +1317,6 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   .button-container .detailButton.play-button { height: 46px !important; min-height: 46px; padding: 0 20px 0 16px !important; }
   .button-container .detailButton.detail-button, .button-container .favorite-button { flex-basis: 46px; width: 46px !important; height: 46px !important; }
 }
+
+/* 4) Etiquettes de genre sur les affiches (ajoutees par le plugin Jellyfin Enhanced, pas par Nebula) */
+.genre-overlay-container, .genre-overlay-container .genre-tag { display: none !important; }
