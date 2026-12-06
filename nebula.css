@@ -1362,3 +1362,43 @@ html.layout-desktop body .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"
 html.layout-desktop body .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName,
 html.layout-desktop body .itemDetailPage .detailRibbon h1.itemName,
 html.layout-desktop body .itemDetailPage .detailRibbon h1.parentName { display: block !important; }
+
+/* ====================== Mouvement unifie ======================
+   Une seule regle: les pages apparaissent d'un bloc (fondu court), rien n'arrive par morceaux.
+   Plus de decalages entre elements, de rebonds, de zoom lent, de reflet qui balaie ni de cartes qui se soulevent.
+   Le survol change la couleur, la bordure ou l'ombre, pas la position. */
+:root { --nb-ease: cubic-bezier(.25,.1,.25,1); }
+@keyframes nbFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nbRise { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nbPopIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nbZoomOut { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nbPop { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes nbShine { to { transform: none; } }
+
+/* Fiche: toute la page entre en un seul fondu, ses elements n'ont plus d'animation propre */
+.itemDetailPage:not(.hide) { animation: nbFade .25s ease backwards; }
+.itemDetailPage:not(.hide) :is(.itemBackdrop, .detailLogo, .detailImageContainer, .infoWrapper, .mainDetailButtons, .detailVerticalSection),
+.itemDetailPage:not(.hide) .detailPagePrimaryContent .detailSection > *,
+.itemDetailPage:not(.hide) .mainDetailButtons > .detailButton { animation: none !important; }
+.searchResults .verticalSection { animation: none !important; }
+.nbHero, #loginPage .manualLoginForm { animation: nbFade .25s ease backwards !important; }
+.dialog.opened { animation: nbPop .18s ease; }
+
+/* Cartes: pas de soulevement, de zoom ni de reflet */
+.card:hover .cardScalable, .card:hover .visualCardBox, #loginPage .itemsContainer .card:hover { transform: none !important; }
+.card:hover .cardImageContainer { transform: none !important; filter: brightness(1.08); }
+.card:hover .cardImageContainer::after { content: none !important; animation: none !important; }
+.cardScalable, .cardImageContainer { transition-duration: .2s !important; transition-timing-function: ease !important; }
+
+/* Boutons: couleur et ombre au survol, petit enfoncement au clic */
+:is(.detailButton, .cardOverlayButton:not(.cardOverlayFab-primary), .fab, .nbHero-btn, .nbHero-nav, .skip-button, .skipIntro, #skipIntro,
+    .videoOsdBottom .paper-icon-button-light, .MuiAppBar-root .MuiButtonGroup-root .MuiButton-containedPrimary,
+    .button-container .detailButton, .detailButton.btnPlay):hover { transform: none !important; }
+.MuiAppBar-root .MuiButton-root:hover .MuiButton-icon, .sectionTitleTextButton:hover .material-icons { transform: none !important; }
+:is(.detailButton, .cardOverlayButton, .nbHero-btn, .button-container .detailButton):active { transform: scale(.97) !important; }
+
+/* Carrousel: fondu entre les diapos, sans zoom lent ni texte qui glisse */
+.nbHero-bg { transform: none !important; transition: none !important; }
+.nbHero-slide { transition: opacity .5s ease, visibility 0s linear .5s !important; }
+.nbHero-slide.is-active { transition: opacity .5s ease !important; }
+.nbHero-slide > .nbHero-body > *, .nbHero-slide.is-active > .nbHero-body > * { transform: none !important; transition: opacity .4s ease !important; transition-delay: 0s !important; }
