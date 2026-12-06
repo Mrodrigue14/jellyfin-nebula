@@ -816,12 +816,8 @@ select { color-scheme: dark; }
 .listItem-largeImage .listItemButton:hover { background: rgba(255,255,255,.16) !important; }
 .playstatebutton-icon-played { color: #34d399 !important; }
 
-/* Episodio visto: imagen algo apagada y chip ✓ */
+/* Episodio visto: imagen algo apagada (la pastille « Visto » doublait l'icone verte) */
 .listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large { filter: saturate(.6) brightness(.8); }
-.listItem-largeImage:has(.playstatebutton-icon-played) .listItemImage-large::before {
-  content: "✓ Visto"; position: absolute; top: 8px; left: 8px; z-index: 2; font-size: .72em; font-weight: 700;
-  padding: .2em .65em; border-radius: 999px; background: rgba(16,185,129,.92); color: #fff;
-}
 
 /* Selector de temporadas / episodios del mismo season (fila horizontal) */
 .childrenItemsContainer.scrollSlider .card { scroll-snap-align: start; }
@@ -1357,3 +1353,12 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   #loginPage { justify-content: flex-start; padding-top: max(3rem, 10dvh) !important; }
   #loginPage .manualLoginForm { padding: 1.7rem 1.25rem 1.4rem !important; border-radius: 20px; }
 }
+
+/* ====================== Titre en texte, pas de logo (pour tout le monde) ====================== */
+/* Muestra siempre el título en texto en la ficha, en lugar del logo de la película.
+   (Selectores tan específicos como los del tema para poder ganarles.) */
+html.layout-desktop body .itemDetailPage .detailLogo { display: none !important; }
+html.layout-desktop body .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.itemName,
+html.layout-desktop body .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName,
+html.layout-desktop body .itemDetailPage .detailRibbon h1.itemName,
+html.layout-desktop body .itemDetailPage .detailRibbon h1.parentName { display: block !important; }
