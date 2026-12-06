@@ -1344,7 +1344,7 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
 /* Boutons secondaires: discrets, meme largeur que la carte, cote a cote quand ca tient */
 #loginPage .readOnlyContent { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem !important; padding: 0 !important; }
 #loginPage .readOnlyContent .emby-button, #loginPage .readOnlyContent .raised, #loginPage .readOnlyContent .button-flat {
-  flex: 1 1 160px; width: auto !important; height: 2.9rem; margin: 0 !important; box-sizing: border-box; border-radius: 999px !important;
+  flex: 1 1 auto; white-space: nowrap; padding: 0 1.1rem !important; width: auto !important; height: 2.9rem; margin: 0 !important; box-sizing: border-box; border-radius: 999px !important;
   background: transparent !important; color: #d6d6de !important; border: 1px solid rgba(255,255,255,.16) !important; font-weight: 600; font-size: .95rem; box-shadow: none !important;
 }
 #loginPage .readOnlyContent .emby-button:hover { background: rgba(255,255,255,.08) !important; color: #fff !important; border-color: rgba(255,255,255,.3) !important; }
@@ -1413,12 +1413,14 @@ html.layout-desktop body .itemDetailPage .detailRibbon h1.parentName { display: 
 }
 @keyframes nbPop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
 
-/* Entrees: un seul fondu court par page, le meme partout */
-.itemDetailPage:not(.hide), .homeSectionsContainer, .nbHero, #loginPage .manualLoginForm { animation: nbFade var(--nb-t-enter) var(--nb-ease-out) backwards !important; }
+/* Contenu: affiche d'un coup, sans fondu d'entree.
+   Teste dans Jellyfin: entre deux pages, la vue reste vide ~100 ms; un fondu depuis le noir par-dessus
+   donnait un flash sombre. Meme chose pour le fond de la fiche (fondu natif 0,8 s ease-in) et les affiches (0,5 s).
+   Le mouvement est garde pour ce que l'utilisateur declenche: survol, clic, menus et fenetres. */
+html body .itemDetailPage:not(.hide), html body .homeSectionsContainer, html body .itemsContainer, html body .nbHero,
+html body #loginPage .manualLoginForm, html body .searchResults .verticalSection,
+html body .backdropImageFadeIn, html body .lazy-image-fadein, html body .lazy-image-fadein-fast { animation: none !important; }
 .dialog.opened { animation: nbPop var(--nb-t-state) var(--nb-ease-out) !important; }
-
-/* Images chargees en differe: meme fondu court pour toutes (avant, elles apparaissaient en desordre) */
-.lazy-image-fadein, .lazy-image-fadein-fast { transition: opacity var(--nb-t-state) var(--nb-ease-out) !important; }
 
 /* Survol et etats: une seule duree, une seule courbe */
 .cardScalable, .cardImageContainer, .cardOverlayContainer, .cardOverlayButton, .cardOverlayFab-primary, .detailButton, .paper-icon-button-light,
