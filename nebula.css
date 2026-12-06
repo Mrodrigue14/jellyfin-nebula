@@ -767,19 +767,7 @@ select { color-scheme: dark; }
 /* ====================== v6: episodios, login, móvil ====================== */
 
 /* Ficha de temporada/episodio: si hay logo, se oculta también el nombre de la serie */
-/* Le nom de la serie reste un lien cliquable (vers toutes les saisons), en pastille au-dessus du titre de l'episode */
-@media (min-width: 901px) {
-  .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName {
-    display: inline-flex !important; align-items: center; margin: 0 0 .5em !important; font-size: 1rem !important; position: relative; z-index: 4;
-  }
-  .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName a {
-    display: inline-flex; align-items: center; gap: .35em; padding: .3em .9em .3em .6em; border-radius: 999px; cursor: pointer; text-decoration: none !important;
-    color: #fff !important; background: rgba(20,20,26,.62); border: 1px solid rgba(255,255,255,.3); transition: background .2s ease, color .2s ease, border-color .2s ease;
-  }
-  .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName a::before { content: "\2039"; font-size: 1.3em; line-height: 1; margin-top: -.08em; }
-  .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName a:hover,
-  .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName a:focus-visible { background: rgba(255,255,255,.95); color: #111114 !important; border-color: #fff; outline: 0; }
-}
+@media (min-width: 901px) { .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h1.parentName { display: none !important; } }
 .layout-desktop .itemDetailPage:has(.detailLogo:not(.hide)[style*="url"]) .detailRibbon h3.itemName { font-size: 1.25em !important; font-weight: 700 !important; color: var(--nb-text) !important; }
 
 /* ---------- Lista de episodios como tarjetas ---------- */
