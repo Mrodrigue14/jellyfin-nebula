@@ -1402,3 +1402,42 @@ html.layout-desktop body .itemDetailPage .detailRibbon h1.parentName { display: 
 .nbHero-slide { transition: opacity .5s ease, visibility 0s linear .5s !important; }
 .nbHero-slide.is-active { transition: opacity .5s ease !important; }
 .nbHero-slide > .nbHero-body > *, .nbHero-slide.is-active > .nbHero-body > * { transform: none !important; transition: opacity .4s ease !important; transition-delay: 0s !important; }
+
+/* ====================== Mouvement: jetons et regles finales ======================
+   Reperes: transform/opacity seulement, survol 150 ms en "ease", entrees 200-250 ms en ease-out,
+   clic = scale(.97) en 140 ms, jamais d'ease-in, pas d'effet de survol sur ecran tactile. */
+:root {
+  --nb-ease-out: cubic-bezier(.23,1,.32,1);
+  --nb-ease: var(--nb-ease-out);
+  --nb-t-press: 140ms; --nb-t-hover: 150ms; --nb-t-state: 200ms; --nb-t-enter: 240ms; --nb-t-slide: 500ms;
+}
+@keyframes nbPop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+/* Entrees: un seul fondu court par page, le meme partout */
+.itemDetailPage:not(.hide), .homeSectionsContainer, .nbHero, #loginPage .manualLoginForm { animation: nbFade var(--nb-t-enter) var(--nb-ease-out) backwards !important; }
+.dialog.opened { animation: nbPop var(--nb-t-state) var(--nb-ease-out) !important; }
+
+/* Images chargees en differe: meme fondu court pour toutes (avant, elles apparaissaient en desordre) */
+.lazy-image-fadein, .lazy-image-fadein-fast { transition: opacity var(--nb-t-state) var(--nb-ease-out) !important; }
+
+/* Survol et etats: une seule duree, une seule courbe */
+.cardScalable, .cardImageContainer, .cardOverlayContainer, .cardOverlayButton, .cardOverlayFab-primary, .detailButton, .paper-icon-button-light,
+.emby-button, .nbHero-btn, .nbHero-nav, .nbHero-dot, .MuiButton-root, .MuiIconButton-root, .navMenuOption, .emby-tab-button, .listItem, .emby-input, .emby-select {
+  transition-property: background-color, color, border-color, box-shadow, opacity, filter, transform !important;
+  transition-duration: var(--nb-t-hover) !important; transition-timing-function: ease !important; transition-delay: 0s !important;
+}
+:is(.detailButton, .cardOverlayButton, .nbHero-btn, .emby-button, .paper-icon-button-light):active { transition-duration: var(--nb-t-press) !important; transition-timing-function: var(--nb-ease-out) !important; }
+
+/* Carrousel: fondu enchaine regulier */
+.nbHero-slide { transition: opacity var(--nb-t-slide) ease-in-out, visibility 0s linear var(--nb-t-slide) !important; }
+.nbHero-slide.is-active { transition: opacity var(--nb-t-slide) ease-in-out !important; }
+
+/* Ecrans tactiles (telephone, tablette): un toucher ne doit pas laisser une carte ou un bouton "allume" */
+@media (hover: none) {
+  .card:hover .cardScalable { box-shadow: none !important; }
+  .card:hover .cardScalable::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06) !important; }
+  .card:hover .cardImageContainer { filter: none !important; }
+  .detailButton:not(.btnPlay):hover { background: rgba(30,30,38,.78) !important; border-color: rgba(255,255,255,.1) !important; }
+  .button-container .detailButton.detail-button:hover, .button-container .favorite-button:hover { background: rgba(20,20,26,.62) !important; color: #fff !important; border-color: rgba(255,255,255,.45) !important; }
+  .cardOverlayButton:hover { background: rgba(24,24,30,.82) !important; color: #fff !important; }
+}
