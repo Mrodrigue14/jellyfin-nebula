@@ -1317,10 +1317,10 @@ body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPrefer
 }
 
 /* ====================== Barre de recherche ======================
-   Icone centree verticalement dans le champ (Jellyfin l'aligne en bas a 2em), une seule bordure,
+   Etiquette vide de Jellyfin masquee (elle decalait le centre de 20 px), icone centree verticalement dans le champ (Jellyfin l'aligne en bas a 2em), une seule bordure,
    focus = bordure plus claire et halo leger. */
 #searchTextInput:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)), .searchFields .emby-input:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
-  height: 3rem !important; box-sizing: border-box; padding: 0 1.25rem 0 2.9rem !important; font-size: 1rem !important; line-height: 3rem;
+  height: 3.6rem !important; box-sizing: border-box; padding: 0 1.5rem 0 3.6rem !important; font-size: 1.15rem !important; line-height: 3.6rem;
   border-radius: 999px !important; color: #f2f2f5 !important; background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important;
   box-shadow: none !important; outline: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   transition: border-color var(--nb-t-hover) ease, background-color var(--nb-t-hover) ease, box-shadow var(--nb-t-hover) ease !important;
@@ -1335,19 +1335,22 @@ body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPrefer
   background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.42) !important; box-shadow: 0 0 0 4px rgba(255,255,255,.07) !important;
 }
 .searchFields:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
-  padding-top: 1.4rem !important; padding-bottom: .8rem !important;
+  padding-top: 2.4rem !important; padding-bottom: 1.6rem !important;
 }
 .searchFieldsInner:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
-  position: relative; max-width: 680px; margin: 0 auto; align-items: center !important;
+  position: relative; max-width: 880px; margin: 0 auto; align-items: center !important;
 }
 .searchFieldsInner .inputContainer:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
   margin: 0 !important; flex: 1 1 auto;
 }
 .searchFieldsInner .searchfields-icon:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
-  position: absolute !important; left: 1.05rem !important; top: 50% !important; transform: translateY(-50%) !important;
-  z-index: 2; margin: 0 !important; align-self: auto !important; font-size: 1.3rem !important; line-height: 1 !important; width: 1.3rem; height: 1.3rem;
+  position: absolute !important; left: 1.35rem !important; top: 50% !important; transform: translateY(-50%) !important;
+  z-index: 2; margin: 0 !important; align-self: auto !important; font-size: 1.55rem !important; line-height: 1 !important; width: 1.55rem; height: 1.55rem;
   color: #9a9aa6 !important; pointer-events: none; transition: color var(--nb-t-hover) ease;
 }
 .searchFieldsInner:focus-within .searchfields-icon:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
   color: #f2f2f5 !important;
+}
+.searchFieldsInner .inputLabel:not(:where(#videoOsdPage, #videoOsdPage *, #loginPage, #loginPage *, .osdHeader, .osdHeader *, .userPreferencesPage, .userPreferencesPage *, body:has(#videoOsdPage:not(.hide)) .dialogContainer, body:has(#videoOsdPage:not(.hide)) .dialogContainer *, .videoPlayerContainer ~ .dialogContainer, .videoPlayerContainer ~ .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .dialogContainer, body:has(.userPreferencesPage:not(.hide)) .dialogContainer *, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root, body:has(.userPreferencesPage:not(.hide)) .MuiPopover-root *)) {
+  display: none !important;
 }
